@@ -19180,7 +19180,8 @@ uint32_t XE::wrapTGLTopDDC(void *fb, int connection, uint32_t block, uint32_t ty
 	return r;
 }
 
-uint32_t XE::wrapTGLRegisterRead(void *access, unsigned long reg) {
+uint32_t XE::wrapTGLRegisterRead(void *access, unsigned long reg) { if (reg == 0x2910 && callbackXE->tglSkipGPUTicks)
+  return 0;
  if(comboClockAccess(access))reg=comboClockTransaction.translation.reg(reg,XELPComboClock::donorPC(callbackXE->framebufferClockImage,reinterpret_cast<uintptr_t>(__builtin_return_address(0))));
  const bool trace=tglTransitionRegister(reg);
  if(trace)tglTransitionRecord(35,false,access,reg,tglConnectionCaller(__builtin_return_address(0)),0);
